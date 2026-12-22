@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Invitation — Makan-Makan Pasca-UAS</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F2',
+                        navy: '#12263A',
+                        ocean: '#1D4ED8',
+                        skysoft: '#E0F2FE',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #12263A;
+            overflow-x: hidden;
+        }
+        /* Smooth gate transition */
+        #cover-gate {
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+        }
+        #cover-gate.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        /* Floating decorative animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        /* Menu card active state */
+        .menu-option input:checked + div {
+            border-color: #1D4ED8;
+            background-color: #EFF6FF;
+            box-shadow: 0 4px 14px rgba(29, 78, 216, 0.12);
+        }
+        /* Subtle card reveal */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Running button transition */
+        #btn-no {
+            transition: transform 0.2s ease-out;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-200 selection:text-navy">
+
+    <!-- ==================== 1. COVER / GATE ==================== -->
+    <div id="cover-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-navy via-[#173654] to-[#1e4976] text-cream px-6 text-center">
+        <!-- Decorative blobs -->
+        <div class="absolute top-10 left-10 w-40 h-40 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-52 h-52 bg-sky-300/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-md w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 shadow-2xl">
+            <p class="text-xs uppercase tracking-[0.25em] text-sky-200 font-semibold mb-3">Grand Invitation</p>
+            <h2 class="font-serif italic text-xl text-sky-100 mb-1">Kepada Yth.</h2>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight mb-4">
+                Saudari Gina Rahmawati
+            </h1>
+            <div class="w-16 h-0.5 bg-sky-300/70 mx-auto my-4 rounded-full"></div>
+            <p class="text-sm text-sky-100/90 leading-relaxed mb-8">
+                Official Invitation — <span class="font-semibold text-white">Bebas dari Pengawasan Kak Nilam</span> &amp; grup YAC23 🤫
+            </p>
+            <button id="open-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cream text-navy font-bold px-8 py-3.5 rounded-full shadow-lg hover:bg-sky-50 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-ocean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Buka Undangan
+            </button>
+            <p class="text-[11px] text-sky-200/70 mt-4">Mohon dibuka dengan senyum (bukan sambil ngantuk)</p>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="max-w-lg mx-auto min-h-screen bg-cream shadow-xl relative overflow-hidden pb-12">
+
+        <!-- Top Blue Accent Header -->
+        <div class="h-2 w-full bg-gradient-to-r from-navy via-ocean to-sky-400"></div>
+
+        <!-- ==================== 2. HERO SECTION ==================== -->
+        <header class="relative px-6 pt-12 pb-10 text-center bg-gradient-to-b from-blue-50/80 to-cream">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-blue-200 text-ocean text-xs font-semibold shadow-sm mb-5 animate-float">
+                <span>💙</span> Edisi Spesial Biru (FPIK × Fisika)
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy leading-tight mb-3">
+                Makan-Makan &amp; Selebrasi Kelar UAS
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 font-medium leading-relaxed max-w-sm mx-auto">
+                Edisi Khusus Sebelum <span class="text-ocean font-semibold">Ukhti Alhur</span> Pulang ke Sukabumi ✨
+            </p>
+
+            <!-- Divider -->
+            <div class="flex items-center justify-center gap-3 mt-7">
+                <span class="w-12 h-px bg-blue-200"></span>
+                <span class="text-ocean text-sm">✦</span>
+                <span class="w-12 h-px bg-blue-200"></span>
+            </div>
+        </header>
+
+        <!-- Opening Greeting -->
+        <section class="px-6 mb-8 fade-up">
+            <div class="bg-white rounded-3xl p-6 border border-blue-100 shadow-sm text-center">
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Halo <strong class="text-navy">Gina</strong>! Setelah perjuangan panjang menghadapi UAS yang <em>everyday</em> dan riwehnya ngurus 100 anak yatim (tgl 25–27), akhirnya tibalah saatnya kita merealisasikan agenda makan-makan yang kemarin sempat tertunda. Tanpa typo <em>"setau kmu"</em>, kali ini niat banget!
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 3. DETAIL ACARA ==================== -->
+        <section class="px-6 mb-8 fade-up">
+            <h2 class="font-serif text-2xl font-bold text-navy text-center mb-5">Save The Date</h2>
+
+            <div class="grid grid-cols-1 gap-3.5">
+                <!-- Tanggal -->
+                <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-ocean flex items-center justify-center shrink-0 text-xl">
+                        📅
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-ocean">Tanggal</p>
+                        <p class="font-bold text-navy text-base">Senin, 28 Desember 2026</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Setelah acara santunan tgl 25–27 kelar (bisa disesuaikan kok).</p>
+                    </div>
+                </div>
+
+                <!-- Waktu -->
+                <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-ocean flex items-center justify-center shrink-0 text-xl">
+                        ⏰
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-ocean">Waktu</p>
+                        <p class="font-bold text-navy text-base">11.30 WIB – Selesai</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Anti-batal karena diajak nongkrong dadakan yaa 😄</p>
+                    </div>
+                </div>
+
+                <!-- Lokasi -->
+                <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-ocean flex items-center justify-center shrink-0 text-xl">
+                        📍
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-ocean">Lokasi</p>
+                        <p class="font-bold text-navy text-base">Area Dramaga / Bogor</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Terserah mood Gina, Bang Fikry yang tentuin opsinya.</p>
+                    </div>
+                </div>
+
+                <!-- Dresscode -->
+                <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-ocean flex items-center justify-center shrink-0 text-xl">
+                        👕
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-ocean">Dresscode</p>
+                        <p class="font-bold text-navy text-base">Bebas Sopan</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Bonus poin kalau pakai warna <span class="text-ocean font-semibold">Biru</span> (biar serasi sama laut &amp; fisika).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. COUNTDOWN TIMER ==================== -->
+        <section class="px-6 mb-9 fade-up">
+            <div class="bg-navy text-white rounded-3xl p-6 text-center shadow-lg relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl"></div>
+                <p class="text-xs uppercase tracking-[0.2em] text-sky-200 font-semibold mb-4">Menuju Hari H</p>
+                <div class="grid grid-cols-4 gap-2 sm:gap-3 relative z-10">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl py-3 px-1">
+                        <div id="cd-days" class="text-2xl sm:text-3xl font-bold text-white">00</div>
+                        <div class="text-[11px] text-sky-200 mt-0.5">Hari</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl py-3 px-1">
+                        <div id="cd-hours" class="text-2xl sm:text-3xl font-bold text-white">00</div>
+                        <div class="text-[11px] text-sky-200 mt-0.5">Jam</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl py-3 px-1">
+                        <div id="cd-minutes" class="text-2xl sm:text-3xl font-bold text-white">00</div>
+                        <div class="text-[11px] text-sky-200 mt-0.5">Menit</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl py-3 px-1">
+                        <div id="cd-seconds" class="text-2xl sm:text-3xl font-bold text-white">00</div>
+                        <div class="text-[11px] text-sky-200 mt-0.5">Detik</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. INTERAKTIF RSVP ==================== -->
+        <section class="px-6 mb-10 fade-up">
+            <div class="bg-white rounded-3xl p-6 border border-blue-100 shadow-md">
+                <h2 class="font-serif text-2xl font-bold text-navy text-center mb-1">Konfirmasi Kehadiran</h2>
+                <p class="text-xs text-slate-500 text-center mb-6">Pilih vibe makan yang kamu mau dulu yaa:</p>
+
+                <!-- Pilihan Menu -->
+                <div class="grid grid-cols-1 gap-2.5 mb-7">
+                    <label class="menu-option cursor-pointer block">
+                        <input type="radio" name="menu" value="Makan Berat (biar kenyang)" class="sr-only" checked>
+                        <div class="border-2 border-slate-100 rounded-2xl p-3.5 flex items-center gap-3 transition-all hover:border-blue-200">
+                            <span class="text-xl">🍛</span>
+                            <div class="text-left">
+                                <p class="text-sm font-bold text-navy">Makan Berat</p>
+                                <p class="text-xs text-slate-500">Nasi, ayam, atau yang bikin kenyang maksimal</p>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="menu-option cursor-pointer block">
+                        <input type="radio" name="menu" value="Kafe &amp; Ngopi Santai" class="sr-only">
+                        <div class="border-2 border-slate-100 rounded-2xl p-3.5 flex items-center gap-3 transition-all hover:border-blue-200">
+                            <span class="text-xl">☕</span>
+                            <div class="text-left">
+                                <p class="text-sm font-bold text-navy">Kafe &amp; Ngopi</p>
+                                <p class="text-xs text-slate-500">Ngopi aesthetic, dessert, sambil ngobrol santai</p>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="menu-option cursor-pointer block">
+                        <input type="radio" name="menu" value="Terserah Bang Fikry" class="sr-only">
+                        <div class="border-2 border-slate-100 rounded-2xl p-3.5 flex items-center gap-3 transition-all hover:border-blue-200">
+                            <span class="text-xl">😎</span>
+                            <div class="text-left">
+                                <p class="text-sm font-bold text-navy">Terserah Bang Fikry</p>
+                                <p class="text-xs text-slate-500">Terima beres, yang penting enak &amp; bukan ikan tengi</p>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex flex-col items-center gap-3 relative min-h-[100px]">
+                    <button id="btn-yes" class="w-full bg-ocean text-white font-bold py-3.5 px-6 rounded-full shadow-lg shadow-blue-500/25 hover:bg-blue-700 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer text-sm sm:text-base">
+                        GAS! Ikut Dong 🎉
+                    </button>
+
+                    <button id="btn-no" type="button" class="text-xs font-semibold text-slate-400 bg-slate-100 hover:bg-slate-200 py-2.5 px-5 rounded-full cursor-pointer select-none">
+                        Nanti dulu deh...
+                    </button>
+                </div>
+
+                <!-- Confirmation Box (Hidden initially) -->
+                <div id="confirmation-box" class="hidden mt-6 bg-blue-50 border border-blue-200 rounded-2xl p-5 text-center">
+                    <p class="text-2xl mb-1">🥳💙</p>
+                    <h3 class="font-bold text-navy text-base mb-1">RESMI TERKONFIRMASI!</h3>
+                    <p id="confirm-text" class="text-xs text-slate-600 leading-relaxed mb-4"></p>
+                    <a id="wa-reply-link" href="#" target="_blank" class="inline-flex items-center justify-center gap-2 bg-green-600 text-white text-xs font-bold px-5 py-2.5 rounded-full shadow hover:bg-green-700 transition-colors">
+                        Kirim Balasan ke WA Bang Fikry
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. FOOTER / QUOTE ==================== -->
+        <footer class="px-6 pt-4 pb-8 text-center">
+            <div class="w-16 h-px bg-blue-200 mx-auto mb-5"></div>
+            <p class="font-serif italic text-sm text-navy/80 mb-2">
+                "Ditulis oleh Mahasiswa Akhir FPIK<br>(bukan 35 tahun &amp; berwajah baby face)"
+            </p>
+            <p class="text-[11px] text-slate-400 mt-3">© 2026 Fikry — Official Fun Invitation</p>
+        </footer>
+    </main>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Cover Gate Open
+        const coverGate = document.getElementById('cover-gate');
+        const openBtn = document.getElementById('open-btn');
+
+        openBtn.addEventListener('click', () => {
+            coverGate.classList.add('opened');
+            // Reveal elements smoothly after gate opens
+            setTimeout(() => {
+                document.querySelectorAll('.fade-up').forEach((el, index) => {
+                    setTimeout(() => el.classList.add('visible'), index * 120);
+                });
+            }, 250);
+        });
+
+        // 2. Countdown Timer to 28 Dec 2026 11:30 WIB
+        const targetDate = new Date('2026-12-28T11:30:00+07:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 3. Playful "Nanti dulu deh" Running Button
+        const btnNo = document.getElementById('btn-no');
+        const dodgePhrases = [
+            "Eits, gabisa diklik!",
+            "Yakin nolak makan enak?",
+            "Tombolnya lagi error 😋",
+            "Coba klik yang biru aja!",
+            "Anti wacana club!"
+        ];
+        let dodgeCount = 0;
+
+        function moveButton() {
+            const randomX = Math.floor(Math.random() * 140) - 70; // -70 to +70
+            const randomY = Math.floor(Math.random() * 60) - 30;  // -30 to +30
+            btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            btnNo.textContent = dodgePhrases[dodgeCount % dodgePhrases.length];
+            dodgeCount++;
+        }
+
+        btnNo.addEventListener('mouseenter', moveButton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        }, { passive: false });
+        btnNo.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // 4. "GAS! Ikut Dong" Button + Confetti
+        const btnYes = document.getElementById('btn-yes');
+        const confirmationBox = document.getElementById('confirmation-box');
+        const confirmText = document.getElementById('confirm-text');
+        const waReplyLink = document.getElementById('wa-reply-link');
+
+        btnYes.addEventListener('click', () => {
+            const selectedMenu = document.querySelector('input[name="menu"]:checked').value;
+
+            // Fire celebratory confetti
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#1D4ED8', '#38BDF8', '#12263A', '#FAF7F2', '#FBBF24']
+            });
+
+            // Show confirmation box
+            confirmText.innerHTML = `Yeay! Pilihan menu kamu: <strong class="text-ocean">${selectedMenu}</strong>.<br>Jangan lupa siap-siap tanggal 28 Desember jam 11.30 ya. Anti-batal club!`;
+            confirmationBox.classList.remove('hidden');
+            confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Hide dodge button after saying yes
+            btnNo.style.display = 'none';
+
+            // Update WhatsApp reply button text
+            const waMsg = encodeURIComponent(`GAS Bang Fikry! Aku udah buka undangannya nih, fix ikut makan-makan tgl 28 Desember. Aku pilih: ${selectedMenu} 😎`);
+            waReplyLink.href = `https://wa.me/?text=${waMsg}`;
+        });
+    </script>
+</body>
+</html>
