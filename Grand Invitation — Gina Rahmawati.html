@@ -1,400 +1,1268 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grand Invitation — Makan-Makan Pasca-UAS</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Canvas Confetti -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        serif: ['"Playfair Display"', 'serif'],
-                    },
-                    colors: {
-                        cream: '#FAF7F2',
-                        navy: '#12263A',
-                        ocean: '#1D4ED8',
-                        skysoft: '#E0F2FE',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #FAF7F2;
-            color: #12263A;
-            overflow-x: hidden;
-        }
-        /* Smooth gate transition */
-        #cover-gate {
-            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
-        }
-        #cover-gate.opened {
-            transform: translateY(-100%);
-            opacity: 0;
-            pointer-events: none;
-        }
-        /* Floating decorative animation */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        .animate-float {
-            animation: float 4s ease-in-out infinite;
-        }
-        /* Menu card active state */
-        .menu-option input:checked + div {
-            border-color: #1D4ED8;
-            background-color: #EFF6FF;
-            box-shadow: 0 4px 14px rgba(29, 78, 216, 0.12);
-        }
-        /* Subtle card reveal */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        /* Running button transition */
-        #btn-no {
-            transition: transform 0.2s ease-out;
-            position: relative;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Gina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue-ice: #f0f9ff;
+      --blue-pastel: #e0f2fe;
+      --blue-soft: #bae6fd;
+      --blue-sky: #7dd3fc;
+      --blue-bright: #38bdf8;
+      --blue-periwinkle: #818cf8;
+      --blue-ocean: #0284c7;
+      --blue-deep: #0369a1;
+      --blue-navy: #0c4a6e;
+      --blue-ink: #0f2942;
+      --card-bg: rgba(255, 255, 255, 0.84);
+      --border-soft: rgba(125, 211, 252, 0.55);
+      --shadow-blue: 0 18px 45px rgba(2, 132, 199, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--blue-ink);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(186, 230, 253, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(199, 210, 254, 0.65) 0%, transparent 42%),
+        radial-gradient(circle at 20% 85%, rgba(125, 211, 252, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 85% 88%, rgba(224, 242, 254, 0.95) 0%, transparent 50%),
+        linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 45%, #dbeafe 100%);
+      min-height: 100svh;
+      overflow-x: hidden;
+    }
+
+    /* Partikel / kelopak bunga melayang */
+    #petalsLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .petal {
+      position: absolute;
+      top: -30px;
+      border-radius: 75% 25% 70% 30% / 60% 35% 65% 40%;
+      opacity: 0.72;
+      animation: petalFall linear infinite;
+      box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.65);
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -5vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.75;
+      }
+      50% {
+        transform: translate3d(var(--sway), 50vh, 0) rotate(180deg);
+      }
+      88% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translate3d(calc(var(--sway) * -0.7), 108vh, 0) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ================= COVER GATE ================= */
+    #coverGate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(125, 211, 252, 0.5) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(165, 180, 252, 0.4) 0%, transparent 45%),
+        linear-gradient(155deg, #f0f9ff 0%, #e0f2fe 50%, #dbeafe 100%);
+      transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
+    }
+
+    #coverGate.hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(186, 230, 253, 0.9);
+      border-radius: 30px;
+      padding: 46px 28px 40px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(3, 105, 161, 0.16);
+      overflow: hidden;
+    }
+
+    .corner-flower {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      pointer-events: none;
+      opacity: 0.9;
+      z-index: 0;
+    }
+
+    .corner-tl {
+      top: -12px;
+      left: -12px;
+    }
+
+    .corner-br {
+      bottom: -12px;
+      right: -12px;
+      transform: rotate(180deg);
+    }
+
+    .corner-tr {
+      top: -12px;
+      right: -12px;
+      transform: scaleX(-1);
+    }
+
+    .corner-bl {
+      bottom: -12px;
+      left: -12px;
+      transform: scaleY(-1);
+    }
+
+    .cover-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+      color: var(--blue-deep);
+      border: 1px solid rgba(125, 211, 252, 0.7);
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      margin-bottom: 18px;
+    }
+
+    .cover-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 55%, #93c5fd 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 26px rgba(2, 132, 199, 0.22);
+      animation: floatGentle 3s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .cover-sub {
+      font-size: 13px;
+      color: #4b7396;
+      margin-bottom: 4px;
+    }
+
+    .cover-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--blue-navy);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .cover-desc {
+      font-size: 13px;
+      color: #557896;
+      line-height: 1.55;
+      margin-bottom: 26px;
+    }
+
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 220px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 55%, #0369a1 100%);
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.34);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-open:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(2, 132, 199, 0.4);
+    }
+
+    .btn-open:active {
+      transform: scale(0.97);
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    #mainContent {
+      position: relative;
+      z-index: 5;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      display: none;
+    }
+
+    #mainContent.show {
+      display: block;
+    }
+
+    #mainContent.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glass-card {
+      position: relative;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow-blue);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero "Hi Gina" */
+    .hero-card {
+      text-align: center;
+      padding: 40px 24px 34px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 15px;
+      background: linear-gradient(135deg, #e0f2fe, #eef2ff);
+      color: var(--blue-deep);
+      border: 1px solid rgba(125, 211, 252, 0.75);
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .hero-hi {
+      font-size: 34px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #4f46e5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--blue-navy);
+      margin-bottom: 12px;
+    }
+
+    .hero-text {
+      font-size: 13.5px;
+      color: #416888;
+      line-height: 1.68;
+      margin-bottom: 18px;
+    }
+
+    .divider-floral {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 4px 0 6px;
+      color: var(--blue-sky);
+      font-size: 14px;
+    }
+
+    .divider-floral::before,
+    .divider-floral::after {
+      content: "";
+      height: 1px;
+      width: 48px;
+      background: linear-gradient(90deg, transparent, #7dd3fc, transparent);
+    }
+
+    .now-playing-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--blue-deep);
+      background: rgba(224, 242, 254, 0.7);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      background: var(--blue-ocean);
+      border-radius: 2px;
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    .eq-bars.paused span {
+      animation: none;
+      height: 3px !important;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    /* Countdown */
+    .section-title {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--blue-ocean);
+      margin-bottom: 14px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .cd-box {
+      background: linear-gradient(160deg, #ffffff 0%, #e0f2fe 100%);
+      border: 1px solid rgba(125, 211, 252, 0.65);
+      border-radius: 18px;
+      padding: 13px 6px;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(14, 165, 233, 0.08);
+    }
+
+    .cd-num {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--blue-navy);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-label {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #4f7fa5;
+      margin-top: 3px;
+    }
+
+    .cd-done {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue-deep);
+      margin-top: 12px;
+      display: none;
+    }
+
+    /* Detail Acara */
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      background: rgba(240, 249, 255, 0.85);
+      border: 1px solid rgba(186, 230, 253, 0.75);
+      border-radius: 18px;
+      padding: 13px 15px;
+    }
+
+    .detail-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #bae6fd 0%, #93c5fd 100%);
+      color: var(--blue-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      box-shadow: 0 6px 14px rgba(14, 165, 233, 0.16);
+    }
+
+    .detail-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #5481a6;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue-navy);
+      line-height: 1.4;
+      margin-top: 1px;
+    }
+
+    .detail-note-sub {
+      font-size: 11.5px;
+      color: #4f799c;
+      margin-top: 2px;
+      font-style: italic;
+    }
+
+    /* RSVP */
+    .rsvp-card {
+      text-align: center;
+      padding: 30px 22px 34px;
+    }
+
+    .rsvp-question {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--blue-navy);
+      margin-bottom: 6px;
+    }
+
+    .rsvp-sub {
+      font-size: 12.8px;
+      color: #4f799c;
+      margin-bottom: 22px;
+    }
+
+    .rsvp-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      min-height: 108px;
+      justify-content: center;
+    }
+
+    .btn-gas {
+      width: 100%;
+      max-width: 260px;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 52%, #0369a1 100%);
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.36);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gas:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 34px rgba(2, 132, 199, 0.42);
+    }
+
+    .btn-gas:active {
+      transform: scale(0.97);
+    }
+
+    .btn-no {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid #93c5fd;
+      background: rgba(255, 255, 255, 0.92);
+      color: #3b6f96;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+      box-shadow: 0 6px 16px rgba(15, 41, 66, 0.08);
+      user-select: none;
+    }
+
+    .btn-no.escaping {
+      position: fixed;
+      z-index: 900;
+      margin: 0;
+    }
+
+    .dodge-tip {
+      font-size: 11.5px;
+      color: #0284c7;
+      min-height: 18px;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .footer-sign {
+      text-align: center;
+      font-size: 11.5px;
+      color: #5480a3;
+      margin-top: 8px;
+    }
+
+    /* Tombol musik melayang */
+    #musicToggle {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 800;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(186, 230, 253, 0.95);
+      background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 100%);
+      color: var(--blue-deep);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.22);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    #musicToggle.visible {
+      display: flex;
+    }
+
+    #musicToggle.playing svg {
+      animation: spinSlow 4.5s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Canvas Konfeti */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1050;
+    }
+
+    /* Modal Konfirmasi */
+    #successModal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(12, 74, 110, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    #successModal.open {
+      display: flex;
+      animation: fadeInModal 0.3s ease;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 370px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 28px;
+      padding: 36px 24px 28px;
+      text-align: center;
+      box-shadow: 0 28px 65px rgba(2, 62, 138, 0.26);
+      overflow: hidden;
+      animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.86) translateY(14px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(224, 242, 254, 0.9);
+      color: var(--blue-deep);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .modal-emoji {
+      font-size: 46px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--blue-navy);
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .modal-msg {
+      font-size: 13.5px;
+      color: #416888;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .modal-summary {
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--blue-navy);
+      font-weight: 500;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-wa {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 12px 26px rgba(22, 163, 74, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-wa:active {
+      transform: scale(0.97);
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-blue-200 selection:text-navy">
+<body>
 
-    <!-- ==================== 1. COVER / GATE ==================== -->
-    <div id="cover-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-navy via-[#173654] to-[#1e4976] text-cream px-6 text-center">
-        <!-- Decorative blobs -->
-        <div class="absolute top-10 left-10 w-40 h-40 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-10 right-10 w-52 h-52 bg-sky-300/20 rounded-full blur-3xl pointer-events-none"></div>
+  <!-- =========================================================
+       AUDIO: GANTI PASTE_LINK_RAW_GITHUB_DI_SINI DENGAN LINK RAW MP3
+       Contoh:
+       https://raw.githubusercontent.com/username/audio-gina/main/lagu.mp3
+       ========================================================= -->
+  <audio id="bgMusic" src="https://github.com/fkrysatriano/audio-gina/raw/main/lagu.mp3.mp3" loop preload="auto"></audio>
 
-        <div class="relative z-10 max-w-md w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 shadow-2xl">
-            <p class="text-xs uppercase tracking-[0.25em] text-sky-200 font-semibold mb-3">Grand Invitation</p>
-            <h2 class="font-serif italic text-xl text-sky-100 mb-1">Kepada Yth.</h2>
-            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight mb-4">
-                Saudari Gina Rahmawati
-            </h1>
-            <div class="w-16 h-0.5 bg-sky-300/70 mx-auto my-4 rounded-full"></div>
-            <p class="text-sm text-sky-100/90 leading-relaxed mb-8">
-                Official Invitation — <span class="font-semibold text-white">Bebas dari Pengawasan Kak Nilam</span> &amp; grup YAC23 🤫
-            </p>
-            <button id="open-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cream text-navy font-bold px-8 py-3.5 rounded-full shadow-lg hover:bg-sky-50 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-ocean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                Buka Undangan
-            </button>
-            <p class="text-[11px] text-sky-200/70 mt-4">Mohon dibuka dengan senyum (bukan sambil ngantuk)</p>
+  <!-- Layer Kelopak Bunga Melayang -->
+  <div id="petalsLayer" aria-hidden="true"></div>
+
+  <!-- Canvas Konfeti -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Definisi Ornamen Bunga Biru SVG (dipakai ulang di sudut kartu) -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <g id="blueFloralCorner">
+        <!-- Ranting lembut -->
+        <path d="M8,6 Q40,18 68,52" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+        <path d="M10,36 Q28,44 50,74" fill="none" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+        <!-- Daun biru pastel -->
+        <path d="M46,24 C60,12 72,18 64,30 C56,34 48,30 46,24 Z" fill="#bae6fd" opacity="0.88"/>
+        <path d="M22,52 C14,68 24,78 34,66 C35,58 29,52 22,52 Z" fill="#93c5fd" opacity="0.75"/>
+        <path d="M62,48 C78,44 86,54 74,62 C66,62 62,55 62,48 Z" fill="#bfdbfe" opacity="0.85"/>
+        <!-- Bunga utama (biru langit & laut) -->
+        <g transform="translate(28, 28)">
+          <circle cx="0" cy="-12" r="9.5" fill="#7dd3fc"/>
+          <circle cx="11.5" cy="-3.5" r="9.5" fill="#60a5fa"/>
+          <circle cx="7" cy="10" r="9.5" fill="#38bdf8"/>
+          <circle cx="-7" cy="10" r="9.5" fill="#93c5fd"/>
+          <circle cx="-11.5" cy="-3.5" r="9.5" fill="#bae6fd"/>
+          <circle cx="0" cy="0" r="6" fill="#0284c7"/>
+          <circle cx="0" cy="0" r="2.8" fill="#e0f2fe"/>
+        </g>
+        <!-- Bunga kecil periwinkle -->
+        <g transform="translate(62, 22) scale(0.58)">
+          <circle cx="0" cy="-10" r="8" fill="#a5b4fc"/>
+          <circle cx="9.5" cy="-3" r="8" fill="#93c5fd"/>
+          <circle cx="6" cy="8" r="8" fill="#7dd3fc"/>
+          <circle cx="-6" cy="8" r="8" fill="#bfdbfe"/>
+          <circle cx="-9.5" cy="-3" r="8" fill="#c7d2fe"/>
+          <circle cx="0" cy="0" r="4.5" fill="#0369a1"/>
+        </g>
+        <!-- Bunga kecil biru es -->
+        <g transform="translate(22, 66) scale(0.52)">
+          <circle cx="0" cy="-10" r="8" fill="#bae6fd"/>
+          <circle cx="9.5" cy="-3" r="8" fill="#7dd3fc"/>
+          <circle cx="6" cy="8" r="8" fill="#60a5fa"/>
+          <circle cx="-6" cy="8" r="8" fill="#93c5fd"/>
+          <circle cx="-9.5" cy="-3" r="8" fill="#e0f2fe"/>
+          <circle cx="0" cy="0" r="4.5" fill="#0284c7"/>
+        </g>
+        <!-- Kuncup / titik manis -->
+        <circle cx="80" cy="34" r="3.5" fill="#60a5fa" opacity="0.75"/>
+        <circle cx="44" cy="76" r="3" fill="#818cf8" opacity="0.65"/>
+        <circle cx="52" cy="54" r="2.5" fill="#0ea5e9" opacity="0.55"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ================= COVER GATE (PEMBUKA) ================= -->
+  <section id="coverGate">
+    <div class="cover-card">
+      <svg class="corner-flower corner-tl" viewBox="0 0 110 110"><use href="#blueFloralCorner"/></svg>
+      <svg class="corner-flower corner-br" viewBox="0 0 110 110"><use href="#blueFloralCorner"/></svg>
+
+      <div class="cover-inner">
+        <div class="cover-pill">💙 Ada sesuatu nih</div>
+
+        <div class="cover-icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
         </div>
+
+        <p class="cover-sub">Khusus buat</p>
+        <h1 class="cover-name">Gina Rahmawati</h1>
+        <p class="cover-desc">Buka bentar ya pas lagi santai, jangan langsung ditutup dulu hehe.</p>
+
+        <button type="button" class="btn-open" id="btnOpen" onclick="bukaUndangan()">
+          <span>Buka</span>
+          <span aria-hidden="true">✨</span>
+        </button>
+      </div>
     </div>
+  </section>
 
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="max-w-lg mx-auto min-h-screen bg-cream shadow-xl relative overflow-hidden pb-12">
+  <!-- ================= HALAMAN UTAMA (MUNCUK "HI GINA" + LAGU NYALA) ================= -->
+  <main id="mainContent">
 
-        <!-- Top Blue Accent Header -->
-        <div class="h-2 w-full bg-gradient-to-r from-navy via-ocean to-sky-400"></div>
+    <!-- Hero Card -->
+    <section class="glass-card hero-card">
+      <svg class="corner-flower corner-tl" viewBox="0 0 110 110"><use href="#blueFloralCorner"/></svg>
+      <svg class="corner-flower corner-tr" viewBox="0 0 110 110"><use href="#blueFloralCorner"/></svg>
+      <svg class="corner-flower corner-bl" viewBox="0 0 110 110"><use href="#blueFloralCorner"/></svg>
+      <svg class="corner-flower corner-br" viewBox="0 0 110 110"><use href="#blueFloralCorner"/></svg>
 
-        <!-- ==================== 2. HERO SECTION ==================== -->
-        <header class="relative px-6 pt-12 pb-10 text-center bg-gradient-to-b from-blue-50/80 to-cream">
-            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-blue-200 text-ocean text-xs font-semibold shadow-sm mb-5 animate-float">
-                <span>💙</span> Edisi Spesial Biru (FPIK × Fisika)
+      <div class="card-body">
+        <div class="hero-badge">Edisi Sebelum Pulang Sukabumi 💙</div>
+        <h2 class="hero-hi">Hi Gina!</h2>
+        <p class="hero-subtitle">Undangan Spesial buat Kamu</p>
+        <p class="hero-text">
+          Selamat ya udah berhasil bertahan dari UAS dan rangkaian al-Hurriyyah!
+          Sebelum kamu balik ke Sukabumi, boleh dong kita jalan &amp; makan bareng dulu sebentar buat nutup akhir tahun dengan tenang.
+        </p>
+
+        <div class="divider-floral">❀</div>
+
+        <div class="now-playing-hint" id="musicStatusBadge">
+          <div class="eq-bars" id="eqBars">
+            <span></span><span></span><span></span>
+          </div>
+          <span id="musicStatusText">Musik lagi diputar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="glass-card">
+      <div class="card-body">
+        <div class="section-title">Hitung Mundur Menuju Hari-H</div>
+        <div class="countdown-grid">
+          <div class="cd-box">
+            <div class="cd-num" id="cdDays">00</div>
+            <div class="cd-label">Hari</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdHours">00</div>
+            <div class="cd-label">Jam</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdMins">00</div>
+            <div class="cd-label">Menit</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdSecs">00</div>
+            <div class="cd-label">Detik</div>
+          </div>
+        </div>
+        <div class="cd-done" id="cdDone">Waktunya berangkat! ✨</div>
+      </div>
+    </section>
+
+    <!-- Detail Acara -->
+    <section class="glass-card">
+      <svg class="corner-flower corner-tr" viewBox="0 0 110 110" style="width:88px;height:88px;opacity:0.65;"><use href="#blueFloralCorner"/></svg>
+      <div class="card-body">
+        <div class="section-title">Detail Acara</div>
+        <div class="detail-list">
+          <div class="detail-item">
+            <div class="detail-icon">📅</div>
+            <div>
+              <div class="detail-label">Hari / Tanggal</div>
+              <div class="detail-value">Senin, 28 Desember 2026</div>
             </div>
-            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy leading-tight mb-3">
-                Makan-Makan &amp; Selebrasi Kelar UAS
-            </h1>
-            <p class="text-sm sm:text-base text-slate-600 font-medium leading-relaxed max-w-sm mx-auto">
-                Edisi Khusus Sebelum <span class="text-ocean font-semibold">Ukhti Alhur</span> Pulang ke Sukabumi ✨
-            </p>
+          </div>
 
-            <!-- Divider -->
-            <div class="flex items-center justify-center gap-3 mt-7">
-                <span class="w-12 h-px bg-blue-200"></span>
-                <span class="text-ocean text-sm">✦</span>
-                <span class="w-12 h-px bg-blue-200"></span>
+          <div class="detail-item">
+            <div class="detail-icon">🕔</div>
+            <div>
+              <div class="detail-label">Waktu</div>
+              <div class="detail-value">17.00 WIB – Selesai</div>
             </div>
-        </header>
+          </div>
 
-        <!-- Opening Greeting -->
-        <section class="px-6 mb-8 fade-up">
-            <div class="bg-white rounded-3xl p-6 border border-blue-100 shadow-sm text-center">
-                <p class="text-sm text-slate-600 leading-relaxed">
-                    Halo <strong class="text-navy">Gina</strong>! Setelah perjuangan panjang menghadapi UAS yang <em>everyday</em> dan riwehnya ngurus 100 anak yatim (tgl 25–27), akhirnya tibalah saatnya kita merealisasikan agenda makan-makan yang kemarin sempat tertunda. Tanpa typo <em>"setau kmu"</em>, kali ini niat banget!
-                </p>
+          <div class="detail-item">
+            <div class="detail-icon">👗</div>
+            <div>
+              <div class="detail-label">Dresscode</div>
+              <div class="detail-value">Yang bikin cantik dan nyaman aja</div>
+              <div class="detail-note-sub">(Kalau pakai nuansa biru makin manis tuh 💙)</div>
             </div>
-        </section>
+          </div>
 
-        <!-- ==================== 3. DETAIL ACARA ==================== -->
-        <section class="px-6 mb-8 fade-up">
-            <h2 class="font-serif text-2xl font-bold text-navy text-center mb-5">Save The Date</h2>
-
-            <div class="grid grid-cols-1 gap-3.5">
-                <!-- Tanggal -->
-                <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-ocean flex items-center justify-center shrink-0 text-xl">
-                        📅
-                    </div>
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-ocean">Tanggal</p>
-                        <p class="font-bold text-navy text-base">Senin, 28 Desember 2026</p>
-                        <p class="text-xs text-slate-500 mt-0.5">Setelah acara santunan tgl 25–27 kelar (bisa disesuaikan kok).</p>
-                    </div>
-                </div>
-
-                <!-- Waktu -->
-                <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-ocean flex items-center justify-center shrink-0 text-xl">
-                        ⏰
-                    </div>
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-ocean">Waktu</p>
-                        <p class="font-bold text-navy text-base">11.30 WIB – Selesai</p>
-                        <p class="text-xs text-slate-500 mt-0.5">Anti-batal karena diajak nongkrong dadakan yaa 😄</p>
-                    </div>
-                </div>
-
-                <!-- Lokasi -->
-                <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-ocean flex items-center justify-center shrink-0 text-xl">
-                        📍
-                    </div>
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-ocean">Lokasi</p>
-                        <p class="font-bold text-navy text-base">Area Dramaga / Bogor</p>
-                        <p class="text-xs text-slate-500 mt-0.5">Terserah mood Gina, Bang Fikry yang tentuin opsinya.</p>
-                    </div>
-                </div>
-
-                <!-- Dresscode -->
-                <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-ocean flex items-center justify-center shrink-0 text-xl">
-                        👕
-                    </div>
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-ocean">Dresscode</p>
-                        <p class="font-bold text-navy text-base">Bebas Sopan</p>
-                        <p class="text-xs text-slate-500 mt-0.5">Bonus poin kalau pakai warna <span class="text-ocean font-semibold">Biru</span> (biar serasi sama laut &amp; fisika).</p>
-                    </div>
-                </div>
+          <div class="detail-item">
+            <div class="detail-icon">🤫</div>
+            <div>
+              <div class="detail-label">Catatan Penting</div>
+              <div class="detail-value">Aman, ga ketauan Ka Nilam</div>
             </div>
-        </section>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <!-- ==================== 4. COUNTDOWN TIMER ==================== -->
-        <section class="px-6 mb-9 fade-up">
-            <div class="bg-navy text-white rounded-3xl p-6 text-center shadow-lg relative overflow-hidden">
-                <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl"></div>
-                <p class="text-xs uppercase tracking-[0.2em] text-sky-200 font-semibold mb-4">Menuju Hari H</p>
-                <div class="grid grid-cols-4 gap-2 sm:gap-3 relative z-10">
-                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl py-3 px-1">
-                        <div id="cd-days" class="text-2xl sm:text-3xl font-bold text-white">00</div>
-                        <div class="text-[11px] text-sky-200 mt-0.5">Hari</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl py-3 px-1">
-                        <div id="cd-hours" class="text-2xl sm:text-3xl font-bold text-white">00</div>
-                        <div class="text-[11px] text-sky-200 mt-0.5">Jam</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl py-3 px-1">
-                        <div id="cd-minutes" class="text-2xl sm:text-3xl font-bold text-white">00</div>
-                        <div class="text-[11px] text-sky-200 mt-0.5">Menit</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl py-3 px-1">
-                        <div id="cd-seconds" class="text-2xl sm:text-3xl font-bold text-white">00</div>
-                        <div class="text-[11px] text-sky-200 mt-0.5">Detik</div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <!-- RSVP -->
+    <section class="glass-card rsvp-card">
+      <svg class="corner-flower corner-bl" viewBox="0 0 110 110" style="width:86px;height:86px;opacity:0.65;"><use href="#blueFloralCorner"/></svg>
+      <svg class="corner-flower corner-br" viewBox="0 0 110 110" style="width:86px;height:86px;opacity:0.65;"><use href="#blueFloralCorner"/></svg>
 
-        <!-- ==================== 5. INTERAKTIF RSVP ==================== -->
-        <section class="px-6 mb-10 fade-up">
-            <div class="bg-white rounded-3xl p-6 border border-blue-100 shadow-md">
-                <h2 class="font-serif text-2xl font-bold text-navy text-center mb-1">Konfirmasi Kehadiran</h2>
-                <p class="text-xs text-slate-500 text-center mb-6">Pilih vibe makan yang kamu mau dulu yaa:</p>
+      <div class="card-body">
+        <h3 class="rsvp-question">Gimana, ikut kan?</h3>
+        <p class="rsvp-sub">Pilih yang jujur ya (walau cuma satu yang bisa dipencet hehe).</p>
 
-                <!-- Pilihan Menu -->
-                <div class="grid grid-cols-1 gap-2.5 mb-7">
-                    <label class="menu-option cursor-pointer block">
-                        <input type="radio" name="menu" value="Makan Berat (biar kenyang)" class="sr-only" checked>
-                        <div class="border-2 border-slate-100 rounded-2xl p-3.5 flex items-center gap-3 transition-all hover:border-blue-200">
-                            <span class="text-xl">🍛</span>
-                            <div class="text-left">
-                                <p class="text-sm font-bold text-navy">Makan Berat</p>
-                                <p class="text-xs text-slate-500">Nasi, ayam, atau yang bikin kenyang maksimal</p>
-                            </div>
-                        </div>
-                    </label>
+        <div class="rsvp-buttons" id="rsvpArea">
+          <button type="button" class="btn-gas" id="btnGas" onclick="klikGas()">
+            GAS! Ikut 💙
+          </button>
+          <button type="button" class="btn-no" id="btnNo">
+            Nggak Bisa
+          </button>
+        </div>
 
-                    <label class="menu-option cursor-pointer block">
-                        <input type="radio" name="menu" value="Kafe &amp; Ngopi Santai" class="sr-only">
-                        <div class="border-2 border-slate-100 rounded-2xl p-3.5 flex items-center gap-3 transition-all hover:border-blue-200">
-                            <span class="text-xl">☕</span>
-                            <div class="text-left">
-                                <p class="text-sm font-bold text-navy">Kafe &amp; Ngopi</p>
-                                <p class="text-xs text-slate-500">Ngopi aesthetic, dessert, sambil ngobrol santai</p>
-                            </div>
-                        </div>
-                    </label>
+        <p class="dodge-tip" id="dodgeTip"></p>
+      </div>
+    </section>
 
-                    <label class="menu-option cursor-pointer block">
-                        <input type="radio" name="menu" value="Terserah Bang Fikry" class="sr-only">
-                        <div class="border-2 border-slate-100 rounded-2xl p-3.5 flex items-center gap-3 transition-all hover:border-blue-200">
-                            <span class="text-xl">😎</span>
-                            <div class="text-left">
-                                <p class="text-sm font-bold text-navy">Terserah Bang Fikry</p>
-                                <p class="text-xs text-slate-500">Terima beres, yang penting enak &amp; bukan ikan tengi</p>
-                            </div>
-                        </div>
-                    </label>
-                </div>
+    <p class="footer-sign">Dibuat khusus buat Gina • Fikry 2026</p>
+  </main>
 
-                <!-- Buttons -->
-                <div class="flex flex-col items-center gap-3 relative min-h-[100px]">
-                    <button id="btn-yes" class="w-full bg-ocean text-white font-bold py-3.5 px-6 rounded-full shadow-lg shadow-blue-500/25 hover:bg-blue-700 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer text-sm sm:text-base">
-                        GAS! Ikut Dong 🎉
-                    </button>
+  <!-- Floating Music Button -->
+  <button type="button" id="musicToggle" aria-label="Putar atau jeda musik" onclick="toggleMusic()">
+    <svg id="musicIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
 
-                    <button id="btn-no" type="button" class="text-xs font-semibold text-slate-400 bg-slate-100 hover:bg-slate-200 py-2.5 px-5 rounded-full cursor-pointer select-none">
-                        Nanti dulu deh...
-                    </button>
-                </div>
+  <!-- Modal Konfirmasi -->
+  <div id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" aria-label="Tutup" onclick="tutupModal()">×</button>
+      <svg class="corner-flower corner-tl" viewBox="0 0 110 110" style="width:85px;height:85px;"><use href="#blueFloralCorner"/></svg>
+      <svg class="corner-flower corner-br" viewBox="0 0 110 110" style="width:85px;height:85px;"><use href="#blueFloralCorner"/></svg>
 
-                <!-- Confirmation Box (Hidden initially) -->
-                <div id="confirmation-box" class="hidden mt-6 bg-blue-50 border border-blue-200 rounded-2xl p-5 text-center">
-                    <p class="text-2xl mb-1">🥳💙</p>
-                    <h3 class="font-bold text-navy text-base mb-1">RESMI TERKONFIRMASI!</h3>
-                    <p id="confirm-text" class="text-xs text-slate-600 leading-relaxed mb-4"></p>
-                    <a id="wa-reply-link" href="#" target="_blank" class="inline-flex items-center justify-center gap-2 bg-green-600 text-white text-xs font-bold px-5 py-2.5 rounded-full shadow hover:bg-green-700 transition-colors">
-                        Kirim Balasan ke WA Bang Fikry
-                    </a>
-                </div>
-            </div>
-        </section>
+      <div class="modal-emoji">🥳💙</div>
+      <h3 class="modal-title" id="modalTitle">Yeay, fix jadi!</h3>
+      <p class="modal-msg">
+        Makasih udah mau luangin waktu sebelum pulang ke Sukabumi! Sampai ketemu nanti ya, jangan lupa kabarin lewat tombol di bawah.
+      </p>
 
-        <!-- ==================== 6. FOOTER / QUOTE ==================== -->
-        <footer class="px-6 pt-4 pb-8 text-center">
-            <div class="w-16 h-px bg-blue-200 mx-auto mb-5"></div>
-            <p class="font-serif italic text-sm text-navy/80 mb-2">
-                "Ditulis oleh Mahasiswa Akhir FPIK<br>(bukan 35 tahun &amp; berwajah baby face)"
-            </p>
-            <p class="text-[11px] text-slate-400 mt-3">© 2026 Fikry — Official Fun Invitation</p>
-        </footer>
-    </main>
+      <div class="modal-summary">
+        Senin, 28 Desember 2026 • 17.00 WIB<br />
+        Dresscode: Yang bikin cantik dan nyaman aja
+      </div>
 
-    <!-- ==================== JAVASCRIPT ==================== -->
-    <script>
-        // 1. Cover Gate Open
-        const coverGate = document.getElementById('cover-gate');
-        const openBtn = document.getElementById('open-btn');
+      <a
+        class="btn-wa"
+        href="https://wa.me/6281281563616?text=okeyy%20gantengg"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.95L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+        <span>Konfirmasi via WhatsApp</span>
+      </a>
+    </div>
+  </div>
 
-        openBtn.addEventListener('click', () => {
-            coverGate.classList.add('opened');
-            // Reveal elements smoothly after gate opens
-            setTimeout(() => {
-                document.querySelectorAll('.fade-up').forEach((el, index) => {
-                    setTimeout(() => el.classList.add('visible'), index * 120);
-                });
-            }, 250);
+  <script>
+    const audio = document.getElementById('bgMusic');
+    const coverGate = document.getElementById('coverGate');
+    const mainContent = document.getElementById('mainContent');
+    const musicToggle = document.getElementById('musicToggle');
+    const eqBars = document.getElementById('eqBars');
+    const musicStatusText = document.getElementById('musicStatusText');
+    const btnNo = document.getElementById('btnNo');
+    const dodgeTip = document.getElementById('dodgeTip');
+    const successModal = document.getElementById('successModal');
+
+    // ---------------- Audio Helper ----------------
+    function setMusicUI(isPlaying) {
+      if (isPlaying) {
+        musicToggle.classList.add('playing');
+        eqBars.classList.remove('paused');
+        musicStatusText.textContent = 'Musik lagi diputar';
+      } else {
+        musicToggle.classList.remove('playing');
+        eqBars.classList.add('paused');
+        musicStatusText.textContent = 'Musik dijeda';
+      }
+    }
+
+    function startAudioSafely() {
+      audio.muted = false;
+      try {
+        audio.volume = 0.78;
+      } catch (e) {}
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => setMusicUI(true))
+          .catch(() => {
+            setMusicUI(false);
+            musicStatusText.textContent = 'Ketuk tombol musik buat putar';
+          });
+      }
+    }
+
+    function toggleMusic() {
+      if (audio.paused) {
+        startAudioSafely();
+      } else {
+        audio.pause();
+        setMusicUI(false);
+      }
+    }
+
+    audio.addEventListener('play', () => setMusicUI(true));
+    audio.addEventListener('pause', () => setMusicUI(false));
+
+    // ---------------- Buka Layar Awal -> "Hi Gina" + Audio ----------------
+    function bukaUndangan() {
+      // Baris pertama wajib audio.play() agar langsung diizinkan browser HP
+      startAudioSafely();
+
+      coverGate.classList.add('hidden');
+      mainContent.classList.add('show');
+      musicToggle.classList.add('visible');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          mainContent.classList.add('visible');
         });
+      });
 
-        // 2. Countdown Timer to 28 Dec 2026 11:30 WIB
-        const targetDate = new Date('2026-12-28T11:30:00+07:00').getTime();
+      setTimeout(() => launchConfetti(38), 260);
+    }
 
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = targetDate - now;
+    // ---------------- Kelopak Bunga Melayang ----------------
+    (function buatKelopak() {
+      const layer = document.getElementById('petalsLayer');
+      const colors = ['#bae6fd', '#7dd3fc', '#93c5fd', '#bfdbfe', '#c7d2fe', '#e0f2fe', '#60a5fa'];
+      const total = 18;
 
-            if (distance < 0) {
-                document.getElementById('cd-days').textContent = '00';
-                document.getElementById('cd-hours').textContent = '00';
-                document.getElementById('cd-minutes').textContent = '00';
-                document.getElementById('cd-seconds').textContent = '00';
-                return;
-            }
+      for (let i = 0; i < total; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const size = 9 + Math.random() * 11;
+        p.style.width = size + 'px';
+        p.style.height = (size * 0.78) + 'px';
+        p.style.left = (Math.random() * 100) + 'vw';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.animationDuration = (7 + Math.random() * 7) + 's';
+        p.style.animationDelay = (-Math.random() * 14) + 's';
+        p.style.setProperty('--sway', (Math.random() * 55 - 27.5) + 'px');
+        layer.appendChild(p);
+      }
+    })();
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    // ---------------- Countdown: Senin, 28 Des 2026 17.00 WIB ----------------
+    const targetDate = new Date('2026-12-28T17:00:00+07:00').getTime();
 
-            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
-            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cdDays').textContent = '00';
+        document.getElementById('cdHours').textContent = '00';
+        document.getElementById('cdMins').textContent = '00';
+        document.getElementById('cdSecs').textContent = '00';
+        document.getElementById('cdDone').style.display = 'block';
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ---------------- Tombol "Nggak Bisa" Jahil ----------------
+    const pesanKabur = [
+      'Eits, nggak kena! 😜',
+      'Tombolnya lagi pemalu nih',
+      'Yakin mau nolak? 🤨',
+      'Coba pencet yang biru aja hehe',
+      'Salah pencet kayaknya tuh',
+      'Udah GAS aja yuk!'
+    ];
+    let jumlahKabur = 0;
+
+    function pindahkanTombolNo(e) {
+      if (e) e.preventDefault();
+      btnNo.classList.add('escaping');
+
+      const rect = btnNo.getBoundingClientRect();
+      const btnW = rect.width || 120;
+      const btnH = rect.height || 44;
+      const pad = 20;
+
+      const maxX = Math.max(pad, window.innerWidth - btnW - pad);
+      const maxY = Math.max(pad, window.innerHeight - btnH - pad - 60);
+
+      const newX = pad + Math.random() * (maxX - pad);
+      const newY = pad + Math.random() * (maxY - pad);
+
+      btnNo.style.left = newX + 'px';
+      btnNo.style.top = newY + 'px';
+
+      dodgeTip.textContent = pesanKabur[jumlahKabur % pesanKabur.length];
+      jumlahKabur++;
+    }
+
+    btnNo.addEventListener('mouseenter', pindahkanTombolNo);
+    btnNo.addEventListener('touchstart', pindahkanTombolNo, { passive: false });
+    btnNo.addEventListener('click', pindahkanTombolNo);
+
+    // ---------------- Konfeti & Partikel Bunga Biru ----------------
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function launchConfetti(count = 110) {
+      const palette = ['#0284c7', '#38bdf8', '#7dd3fc', '#93c5fd', '#bae6fd', '#818cf8', '#0369a1', '#ffffff'];
+      const shapes = ['rect', 'circle', 'petal', 'heart'];
+
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: window.innerWidth * (0.15 + Math.random() * 0.7),
+          y: window.innerHeight * 0.35 + (Math.random() - 0.5) * 90,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -6 - Math.random() * 10,
+          size: 5 + Math.random() * 8,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          shape: shapes[Math.floor(Math.random() * shapes.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.22,
+          gravity: 0.26 + Math.random() * 0.14,
+          alpha: 1
+        });
+      }
+
+      if (!animId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.99;
+        p.rot += p.vRot;
+
+        if (p.y > canvas.height + 20) {
+          particles.splice(i, 1);
+          continue;
         }
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
 
-        // 3. Playful "Nanti dulu deh" Running Button
-        const btnNo = document.getElementById('btn-no');
-        const dodgePhrases = [
-            "Eits, gabisa diklik!",
-            "Yakin nolak makan enak?",
-            "Tombolnya lagi error 😋",
-            "Coba klik yang biru aja!",
-            "Anti wacana club!"
-        ];
-        let dodgeCount = 0;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
 
-        function moveButton() {
-            const randomX = Math.floor(Math.random() * 140) - 70; // -70 to +70
-            const randomY = Math.floor(Math.random() * 60) - 30;  // -30 to +30
-            btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
-            btnNo.textContent = dodgePhrases[dodgeCount % dodgePhrases.length];
-            dodgeCount++;
+        if (p.shape === 'rect') {
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        } else if (p.shape === 'circle') {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.shape === 'petal') {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size * 0.7, p.size * 0.4, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const s = p.size * 0.55;
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.6);
+          ctx.bezierCurveTo(-s * 1.4, -s * 0.4, -s * 0.7, -s * 1.5, 0, -s * 0.5);
+          ctx.bezierCurveTo(s * 0.7, -s * 1.5, s * 1.4, -s * 0.4, 0, s * 0.6);
+          ctx.fill();
         }
 
-        btnNo.addEventListener('mouseenter', moveButton);
-        btnNo.addEventListener('touchstart', (e) => {
-            e.preventDefault();
-            moveButton();
-        }, { passive: false });
-        btnNo.addEventListener('click', (e) => {
-            e.preventDefault();
-            moveButton();
-        });
+        ctx.restore();
+      }
 
-        // 4. "GAS! Ikut Dong" Button + Confetti
-        const btnYes = document.getElementById('btn-yes');
-        const confirmationBox = document.getElementById('confirmation-box');
-        const confirmText = document.getElementById('confirm-text');
-        const waReplyLink = document.getElementById('wa-reply-link');
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(animateConfetti);
+      } else {
+        animId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
 
-        btnYes.addEventListener('click', () => {
-            const selectedMenu = document.querySelector('input[name="menu"]:checked').value;
+    // ---------------- Klik "GAS! Ikut" ----------------
+    function klikGas() {
+      // Kalau lagu sudah jalan, biarkan lanjut mulus tanpa restart dari awal
+      if (audio.paused) {
+        startAudioSafely();
+      }
 
-            // Fire celebratory confetti
-            confetti({
-                particleCount: 100,
-                spread: 70,
-                origin: { y: 0.6 },
-                colors: ['#1D4ED8', '#38BDF8', '#12263A', '#FAF7F2', '#FBBF24']
-            });
+      // Sembunyikan tombol kabur supaya tidak menghalangi modal
+      btnNo.style.visibility = 'hidden';
 
-            // Show confirmation box
-            confirmText.innerHTML = `Yeay! Pilihan menu kamu: <strong class="text-ocean">${selectedMenu}</strong>.<br>Jangan lupa siap-siap tanggal 28 Desember jam 11.30 ya. Anti-batal club!`;
-            confirmationBox.classList.remove('hidden');
-            confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      launchConfetti(130);
+      successModal.classList.add('open');
+    }
 
-            // Hide dodge button after saying yes
-            btnNo.style.display = 'none';
+    function tutupModal() {
+      successModal.classList.remove('open');
+      btnNo.style.visibility = 'visible';
+    }
 
-            // Update WhatsApp reply button text
-            const waMsg = encodeURIComponent(`GAS Bang Fikry! Aku udah buka undangannya nih, fix ikut makan-makan tgl 28 Desember. Aku pilih: ${selectedMenu} 😎`);
-            waReplyLink.href = `https://wa.me/?text=${waMsg}`;
-        });
-    </script>
+    successModal.addEventListener('click', (e) => {
+      if (e.target === successModal) tutupModal();
+    });
+  </script>
 </body>
 </html>
